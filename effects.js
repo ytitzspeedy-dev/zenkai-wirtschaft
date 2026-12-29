@@ -3,11 +3,11 @@ const q = s => [...document.querySelectorAll(s)];
 const add = html => document.body.insertAdjacentHTML('beforeend', html);
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const page = location.pathname.split('/').pop() || 'index.html';
+const page = location.pathname.split('/').pop() || 'wirtschaftrechner.html';
 
 // Sprungziele für das Mega-Menü
 const menu = [
-  ['index.html','Wirtschaftsrechner','Kasse, Inventar und Rechnungen',[['.kasse','Wirtschaftskasse'],['.inventory','Gegenstände'],['main','Rechnung'],['aside','Gespeichert']]],
+  ['wirtschaftrechner.html','Wirtschaftsrechner','Kasse, Inventar und Rechnungen',[['.kasse','Wirtschaftskasse'],['.inventory','Gegenstände'],['main','Rechnung'],['aside','Gespeichert']]],
   ['herstellung.html','Herstellungsrechner','Rezepte und Materialkosten',[['.craft>:nth-child(1)','Rezept anlegen'],['.craft>:nth-child(2)','Rezepte']]],
   ['verlauf.html','Budget Verlauf','Wer hat wem wie viel gegeben',[['.history>:nth-child(1)','Neuer Eintrag'],['.history>:nth-child(2)','Verlauf']]]
 ];

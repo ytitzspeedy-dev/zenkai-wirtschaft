@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wirtschaftsrechner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700&display=swap">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="ui.js"></script>
+</head>
+<body>
+<nav class="nav"><a href="wirtschaftrechner.html" class="active">Wirtschaftsrechner</a><a href="herstellung.html">Herstellungsrechner</a><a href="verlauf.html">Budget Verlauf</a></nav>
+<header class="top">
+  <div class="brand"><img class="logo" src="logo.png" alt="Zenkai" onload="this.nextElementSibling.remove()" onerror="this.remove()"><span class="seal" aria-hidden="true">忍</span><div><h1>Wirtschaftsrechner</h1><p>Zenkai DE RP · Handel &amp; Wirtschaft</p></div></div>
+  <div class="kasse">
+    <label class="stat">Budget der Wirtschaft (Ryo)<input id="eco" type="number" step="any" placeholder="0"></label>
+    <label class="stat">Aktueller Kontostand (Ryo)<input id="account" type="number" step="any" placeholder="0"></label>
+    <div class="stat">Differenz<b id="diff"></b></div>
+  </div>
+</header>
+
+<p class="steps"><span><b>1</b> Gegenstand anklicken</span><span><b>2</b> Mengen prüfen</span><span><b>3</b> Speichern oder kopieren</span></p>
+
+<div class="layout">
+  <section class="panel inventory">
+    <div class="head"><h2>Gegenstände <small id="count"></small></h2><button id="new" class="main">+ Neu</button></div>
+    <div class="row"><input id="search" class="grow" placeholder="Suchen …"><div class="switch"><button id="vList">Liste</button><button id="vInv">Inventar</button></div></div>
+    <label class="check"><input id="showOff" type="checkbox"> Deaktivierte zeigen</label>
+    <div id="grid"></div>
+    <p class="mute">Klick = 1× hinzufügen · Rechtsklick = bearbeiten</p>
+  </section>
+
+  <main class="panel">
+    <div class="head"><h2>Rechnung <small id="info"></small></h2><button id="load">Aus Text laden</button><button id="clear" class="danger">Leeren</button></div>
+    <div class="row"><select id="pick" class="grow"></select><input id="qty" type="number" min="1" value="1"><button id="add" class="main">Dazu</button></div>
+    <div id="cart"></div>
+    <div class="total">Gesamt<b id="total"></b></div>
+    <div class="fields">
+      <label>Budget (Ryo)<input id="budget" type="number" min="0"></label>
+      <label>Ausgestellt von<input id="from"></label>
+      <label>Entgegengenommen von<input id="to"></label>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="head"><b id="restName">Rückgeld</b><b id="rest"></b></div>
+    <div class="row"><button id="bill" class="main">Rechnung kopieren</button>
+      <select id="cat"><option>Material</option><option>Waffen</option><option>Nahrung</option><option>Sonstiges</option></select>
+      <button id="log">Aufzeichnung kopieren</button></div>
+  </main>
+
+  <aside class="panel">
+    <div class="head"><h2>Gespeichert</h2></div>
+    <div class="row"><input id="saveName" class="grow" placeholder="Name der Rechnung"><button id="store" class="main">Speichern</button></div>
+    <div id="saved"></div>
+    <button id="merge" class="main wide">Zusammenführen</button>
+    <p class="mute">Mindestens zwei Rechnungen ankreuzen.</p>
+  </aside>
+</div>
+
+<dialog id="dlg">
+  <label>Name<input id="dName"></label>
+  <label>Preis (Ryo)<input id="dPrice" type="number" min="0"></label>
+  <label>Emoji<input id="dIcon"></label>
+  <label>Eigenes Bild (optional)<input id="dImg" type="file" accept="image/*"></label>
+  <label><span><input id="dOff" type="checkbox"> Deaktiviert</span></label>
+  <button id="save" class="main">Speichern</button> <button id="cancel">Abbrechen</button>
+</dialog>
+<script src="art.js"></script>
+<script src="script.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>
