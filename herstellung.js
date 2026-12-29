@@ -1,0 +1,86 @@
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { alert('Speichern im Browser nicht möglich.'); } };
+const main = () => read('wirtschaftsrechner', {items:[], cart:{}});
+let recipes = read('herstellungsrechner', []);
+let parts = {}, editing = null;
+const times = {};
+
+const ryo = n => Math.round(n).toLocaleString('de-DE') + ' Ryo';
+const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const item = id => main().items.find(i => i.id == id) || {name:'Unbekannt', price:0};
+const pic = i => i.img || art[i.name] ? `<img class="pic" src="${i.img || artUrl(i.name)}" alt="">` : `<span class="pic">${esc(i.icon || '📦')}</span>`;
+const cost = p => Object.entries(p).reduce((a,[id,n]) => a + item(id).price * n, 0);
+
+function options(){
+  const list = main().items.filter(i => !i.off);
+  const old = $('pick').value;
+  $('pick').innerHTML = list.map(i => `<option value="${i.id}">${esc(i.name)} – ${ryo(i.price)}</option>`).join('') || '<option value="">Erst den Wirtschaftsrechner öffnen</option>';
+  if (old !== '' && list.some(i => i.id == old)) $('pick').value = old;
+}
+function renderParts(){
+  $('parts').innerHTML = Object.entries(parts).map(([id,n]) => { const i = item(id); return `<div class="entry">${pic(i)}<span class="grow">${n}× ${esc(i.name)}</span><b>${ryo(i.price*n)}</b><button data-id="${id}">×</button></div>`; }).join('')
+    + `<p class="mute">Materialkosten: ${ryo(cost(parts))}</p>`;
+}
+function details(r, t){
+  const total = cost(r.parts) * t, pieces = r.yield * t;
+  return Object.entries(r.parts).map(([id,n]) => { const i = item(id); return `<div class="entry">${pic(i)}<span class="grow">${n*t}× ${esc(i.name)}</span><span>${ryo(i.price*n*t)}</span></div>`; }).join('')
+    + `<p><b>Ergibt ${pieces} Stück · Material ${ryo(total)}</b><br>Kosten je Stück: ${ryo(total/pieces)}${r.price ? `<br>Gewinn: <b style="color:${r.price*pieces-total < 0 ? '#f57373' : '#46c98a'}">${ryo(r.price*pieces-total)}</b>` : ''}</p>`;
+}
+function renderRecipes(){
+  $('recipes').innerHTML = recipes.map((r,n) => `<article class="recipe" data-n="${n}">
+    <div class="head"><h2>${esc(r.name)}</h2><button data-a="edit">Bearbeiten</button><button data-a="del" class="danger">Löschen</button></div>
+    <div class="row">Herstellen: <input class="times" type="number" min="1" value="${times[r.name] || 1}"> mal <button data-a="cart" class="main">Zutaten in Rechnung</button></div>
+    <div class="out">${details(r, times[r.name] || 1)}</div></article>`).join('') || '<p class="mute">Noch keine Rezepte.</p>';
+}
+function clearForm(){
+  editing = null; parts = {};
+  $('name').value = $('price').value = ''; $('yield').value = 1;
+  renderParts();
+}
+
+$('add').onclick = () => {
+  const id = $('pick').value; if (id === '') return;
+  parts[id] = (parts[id] || 0) + Math.max(1, Math.floor(+$('qty').value) || 1);
+  renderParts();
+};
+$('parts').onclick = e => { const b = e.target.closest('button'); if (b){ delete parts[b.dataset.id]; renderParts(); } };
+$('reset').onclick = clearForm;
+$('save').onclick = () => {
+  const name = $('name').value.trim();
+  if (!name || !Object.keys(parts).length) return alert('Bitte Name und mindestens eine Zutat eintragen.');
+  const r = {name, yield:Math.max(1, Math.floor(+$('yield').value) || 1), price:+$('price').value || 0, parts:{...parts}};
+  const same = recipes.findIndex(x => x.name === name);
+  if (same >= 0 && same !== editing && !confirm(`„${name}“ überschreiben?`)) return;
+  if (same >= 0){
+    recipes[same] = r;
+    if (editing !== null && editing !== same) recipes.splice(editing, 1);
+  } else if (editing !== null) recipes[editing] = r;
+  else recipes.push(r);
+  write('herstellungsrechner', recipes);
+  clearForm(); renderRecipes();
+};
+$('recipes').oninput = e => {
+  const card = e.target.closest('.recipe'), r = recipes[card.dataset.n];
+  times[r.name] = Math.max(1, Math.floor(+e.target.value) || 1);
+  card.querySelector('.out').innerHTML = details(r, times[r.name]);
+};
+$('recipes').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = +b.closest('.recipe').dataset.n, r = recipes[n];
+  if (b.dataset.a === 'edit'){
+    editing = n; parts = {...r.parts};
+    $('name').value = r.name; $('yield').value = r.yield; $('price').value = r.price || '';
+    renderParts(); scrollTo(0,0);
+  } else if (b.dataset.a === 'del'){
+    if (!confirm(`„${r.name}“ löschen?`)) return;
+    recipes.splice(n,1); write('herstellungsrechner', recipes); clearForm(); renderRecipes();
+  } else {
+    const s = main();
+    for (const [id,q] of Object.entries(r.parts)) s.cart[id] = (s.cart[id] || 0) + q * (times[r.name] || 1);
+    write('wirtschaftsrechner', s);
+    b.textContent = 'Übernommen ✓';
+  }
+};
+window.onfocus = () => { options(); renderParts(); renderRecipes(); };
+options(); renderParts(); renderRecipes();

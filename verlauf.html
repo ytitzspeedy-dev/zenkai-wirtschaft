@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Verlauf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700&display=swap">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="ui.js"></script>
+</head>
+<body>
+<nav class="nav"><a href="index.html">Wirtschaftsrechner</a><a href="herstellung.html">Herstellungsrechner</a><a href="verlauf.html" class="active">Budget Verlauf</a></nav>
+  <div class="brand"><img class="logo" src="logo.png" alt="Zenkai" onload="this.nextElementSibling.remove()" onerror="this.remove()"><span class="seal" aria-hidden="true">忍</span><div><h1>Budget Verlauf</h1><p>Zenkai DE RP · Handel &amp; Wirtschaft</p></div></div>
+<div class="history">
+  <section class="panel">
+    <div class="head"><h2>Neuer Eintrag</h2></div>
+    <div class="fields">
+      <label>Budget (Ryo)<input id="amount" type="number" step="any"></label>
+      <label>An<input id="to"></label>
+      <label>Von<input id="from"></label>
+    </div>
+    <button id="add" class="main wide">Eintragen</button>
+  </section>
+  <section class="panel">
+    <div class="head"><h2>Verlauf <small id="info"></small></h2><button id="copy">Verlauf kopieren</button></div>
+    <div id="list"></div>
+  </section>
+</div>
+<script src="verlauf.js"></script>
+<script src="effects.js"></script>
+</body>
+</html>
