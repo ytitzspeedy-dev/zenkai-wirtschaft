@@ -1,8 +1,41 @@
 const $ = id => document.getElementById(id);
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
-const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { alert('Speichern im Browser nicht möglich.'); } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { alert('Speichern im Browser nicht möglich.'); return false; } };
 const main = () => read('wirtschaftsrechner', {items:[], cart:{}});
 let recipes = read('herstellungsrechner', []);
+// IDs match the standard resource list initialized by script.js.
+const t3MaterialIds = {chakraMetal:0, ironBar:1, goldBar:4, resin:6, wood:7, titaniumBar:9, copper:100, fur:102};
+const t3 = (name, materials) => ({
+  name,
+  yield:1,
+  price:0,
+  parts:Object.fromEntries(Object.entries(materials).map(([material,quantity]) => [t3MaterialIds[material],quantity]))
+});
+const t3Recipes = [
+  t3('Hose Jutsu', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
+  t3('Hose Leben', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
+  t3('Hose Rüstung', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, copper:20}),
+  t3('Oberteil Jutsu', {chakraMetal:2, ironBar:6, fur:16, resin:20, copper:20, titaniumBar:6}),
+  t3('Oberteil Rüstung', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, copper:20}),
+  t3('Handschuhe', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
+  t3('Schuhe Jutsu', {chakraMetal:2, fur:16, goldBar:6, resin:20, wood:20, titaniumBar:6}),
+  t3('Schuhe Rüstung', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
+  t3('Schuhe Zähigkeit', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
+  t3('Kette', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
+  t3('Ohrringe', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, wood:20}),
+  t3('Ring', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, wood:20})
+];
+try {
+  const seedKey = 'herstellungsrechner:t3-seeded';
+  const materialsReady = Object.values(t3MaterialIds).every(id => main().items.some(item => item.id == id));
+  if (materialsReady && localStorage.getItem(seedKey) !== '1') {
+    const names = new Set(recipes.map(recipe => recipe.name));
+    recipes = [...recipes, ...t3Recipes.filter(recipe => !names.has(recipe.name))];
+    if (write('herstellungsrechner', recipes)) localStorage.setItem(seedKey, '1');
+  }
+} catch {
+  alert('Die T3-Rezepte konnten nicht im Browser gespeichert werden.');
+}
 let parts = {}, editing = null;
 const times = {};
 
