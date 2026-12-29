@@ -5,6 +5,8 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const page = location.pathname.split('/').pop() || 'wirtschaftrechner.html';
 
+add('<div class="element-vfx" aria-hidden="true"><span class="vfx vfx-raiton"></span><span class="vfx vfx-katon"></span><span class="vfx vfx-suiton"></span><span class="vfx vfx-futon"></span><span class="vfx vfx-doton"></span><i class="vfx-stone stone-a"></i><i class="vfx-stone stone-b"></i><i class="vfx-stone stone-c"></i><i class="vfx-stone stone-d"></i></div>');
+
 // Sprungziele für das Mega-Menü
 const menu = [
   ['wirtschaftrechner.html','Wirtschaft','Waren, Kasse und Rechnungen',[['.kasse','Wirtschaftskasse'],['.inventory','Warenlager'],['main','Rechnung'],['aside','Gespeicherte Rechnungen']]],

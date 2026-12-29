@@ -86,9 +86,8 @@ function renderNeeded(){
   const needed = Object.entries(cart).filter(([,quantity]) => quantity > 0)
     .map(([id,quantity]) => ({item:item(id), quantity}));
   $('neededCount').textContent = needed.length ? `${needed.length} Materialarten` : '';
-  $('needed').innerHTML = needed.map(({item,quantity}) => `<div class="entry material-line">${pic(item)}<span class="grow">${esc(item.name)}<small>${quantity} Stück</small></span><b>${ryo(item.price*quantity)}</b></div>`).join('')
+  $('needed').innerHTML = needed.map(({item,quantity}) => `<div class="entry material-line">${pic(item)}<span class="grow">${esc(item.name)}<small>${quantity} Stück</small></span></div>`).join('')
     || '<p class="mute">Noch keine Zutaten übernommen. Wähle bei einem Rezept „Zutaten in Rechnung“.</p>';
-  $('neededTotal').textContent = ryo(needed.reduce((sum,entry) => sum + entry.item.price*entry.quantity, 0));
 }
 function clearForm(){
   editing = null; parts = {};
