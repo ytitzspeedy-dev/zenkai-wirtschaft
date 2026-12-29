@@ -12,27 +12,42 @@ const t3 = (name, materials) => ({
   parts:Object.fromEntries(Object.entries(materials).map(([material,quantity]) => [t3MaterialIds[material],quantity]))
 });
 const t3Recipes = [
-  t3('Hose Jutsu', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
-  t3('Hose Leben', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
-  t3('Hose Rüstung', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, copper:20}),
-  t3('Oberteil Jutsu', {chakraMetal:2, ironBar:6, fur:16, resin:20, copper:20, titaniumBar:6}),
-  t3('Oberteil Rüstung', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, copper:20}),
-  t3('Handschuhe', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
-  t3('Schuhe Jutsu', {chakraMetal:2, fur:16, goldBar:6, resin:20, wood:20, titaniumBar:6}),
-  t3('Schuhe Rüstung', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
-  t3('Schuhe Zähigkeit', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
-  t3('Kette', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
-  t3('Ohrringe', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, wood:20}),
-  t3('Ring', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, wood:20})
+  t3('T3 Hose Jutsu', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
+  t3('T3 Hose Leben', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
+  t3('T3 Hose Rüstung', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, copper:20}),
+  t3('T3 Oberteil Jutsu', {chakraMetal:2, ironBar:6, fur:16, resin:20, copper:20, titaniumBar:6}),
+  t3('T3 Oberteil Rüstung', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, copper:20}),
+  t3('T3 Handschuhe', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
+  t3('T3 Schuhe Jutsu', {chakraMetal:2, fur:16, goldBar:6, resin:20, wood:20, titaniumBar:6}),
+  t3('T3 Schuhe Rüstung', {chakraMetal:2, goldBar:6, resin:20, wood:20, copper:20, titaniumBar:6}),
+  t3('T3 Schuhe Zähigkeit', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
+  t3('T3 Kette', {chakraMetal:2, ironBar:6, fur:16, wood:20, copper:20, titaniumBar:6}),
+  t3('T3 Ohrringe', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, wood:20}),
+  t3('T3 Ring', {chakraMetal:2, ironBar:6, fur:16, goldBar:6, resin:20, wood:20})
 ];
+const legacyT3Names = new Set(t3Recipes.map(recipe => recipe.name.slice(3)));
 try {
   const seedKey = 'herstellungsrechner:t3-seeded';
   const materialsReady = Object.values(t3MaterialIds).every(id => main().items.some(item => item.id == id));
-  if (materialsReady && localStorage.getItem(seedKey) !== '1') {
-    const names = new Set(recipes.map(recipe => recipe.name));
-    recipes = [...recipes, ...t3Recipes.filter(recipe => !names.has(recipe.name))];
-    if (write('herstellungsrechner', recipes)) localStorage.setItem(seedKey, '1');
+  let changed = false;
+  for (const recipe of recipes) {
+    const name = `T3 ${recipe.name}`;
+    if (legacyT3Names.has(recipe.name) && !recipes.some(other => other !== recipe && other.name === name)) {
+      recipe.name = name;
+      changed = true;
+    }
   }
+  const shouldSeed = materialsReady && localStorage.getItem(seedKey) !== '1';
+  if (shouldSeed) {
+    const names = new Set(recipes.map(recipe => recipe.name));
+    const missing = t3Recipes.filter(recipe => !names.has(recipe.name));
+    if (missing.length) {
+      recipes = [...recipes, ...missing];
+      changed = true;
+    }
+  }
+  const saved = !changed || write('herstellungsrechner', recipes);
+  if (shouldSeed && saved) localStorage.setItem(seedKey, '1');
 } catch {
   alert('Die T3-Rezepte konnten nicht im Browser gespeichert werden.');
 }
@@ -65,6 +80,15 @@ function renderRecipes(){
     <div class="head"><h2>${esc(r.name)}</h2><button data-a="edit">Bearbeiten</button><button data-a="del" class="danger">Löschen</button></div>
     <div class="row">Herstellen: <input class="times" type="number" min="1" value="${times[r.name] || 1}"> mal <button data-a="cart" class="main">Zutaten in Rechnung</button></div>
     <div class="out">${details(r, times[r.name] || 1)}</div></article>`).join('') || '<p class="mute">Noch keine Rezepte.</p>';
+}
+function renderNeeded(){
+  const cart = main().cart || {};
+  const needed = Object.entries(cart).filter(([,quantity]) => quantity > 0)
+    .map(([id,quantity]) => ({item:item(id), quantity}));
+  $('neededCount').textContent = needed.length ? `${needed.length} Materialarten` : '';
+  $('needed').innerHTML = needed.map(({item,quantity}) => `<div class="entry material-line">${pic(item)}<span class="grow">${esc(item.name)}<small>${quantity} Stück</small></span><b>${ryo(item.price*quantity)}</b></div>`).join('')
+    || '<p class="mute">Noch keine Zutaten übernommen. Wähle bei einem Rezept „Zutaten in Rechnung“.</p>';
+  $('neededTotal').textContent = ryo(needed.reduce((sum,entry) => sum + entry.item.price*entry.quantity, 0));
 }
 function clearForm(){
   editing = null; parts = {};
@@ -111,9 +135,12 @@ $('recipes').onclick = e => {
   } else {
     const s = main();
     for (const [id,q] of Object.entries(r.parts)) s.cart[id] = (s.cart[id] || 0) + q * (times[r.name] || 1);
-    write('wirtschaftsrechner', s);
-    b.textContent = 'Übernommen ✓';
+    if (write('wirtschaftsrechner', s)) {
+      renderNeeded();
+      b.textContent = 'Übernommen ✓';
+    }
   }
 };
-window.onfocus = () => { options(); renderParts(); renderRecipes(); };
-options(); renderParts(); renderRecipes();
+window.onfocus = () => { options(); renderParts(); renderRecipes(); renderNeeded(); };
+window.addEventListener('storage', event => { if (event.key === 'wirtschaftsrechner') renderNeeded(); });
+options(); renderParts(); renderRecipes(); renderNeeded();
