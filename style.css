@@ -203,6 +203,23 @@ input[type=number]::-webkit-inner-spin-button{appearance:none}
     margin: 0;
 }
 
+.footer-link {
+    color: #ffb066;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-link:focus-visible {
+    outline: 2px solid #ffb066;
+    outline-offset: 3px;
+}
+
 /* Anpassung für kleinere Bildschirme */
 @media (max-width: 768px) {
     .site-footer {
