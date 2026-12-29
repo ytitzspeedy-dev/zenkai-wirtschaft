@@ -6,9 +6,9 @@
 :root[data-theme=doton]{--bg:#111008;--glow:#46401a;--panel:#1d1a10;--field:#2a2618;--line:#51482c;--ink:#f5efd9;--mute:#b7ad8e;--gold:#d7b666;--seal:#77843c;--total:#28210f;--accent:#626d2b;--accent-bright:#c4a34d;--ink-on-accent:#fff9e9;--danger:#df7255}
 :root[data-theme=futon]{--bg:#081311;--glow:#1d5848;--panel:#10201d;--field:#192d29;--line:#31584d;--ink:#eaf7ed;--mute:#a3c3af;--gold:#a9e8b1;--seal:#328a73;--total:#122923;--accent:#24735f;--accent-bright:#91dba0;--ink-on-accent:#f2fff4;--danger:#ff7880}
 :root[data-theme=zenkai]{--bg:#050302;--glow:#4a170c;--panel:#0e0a09;--field:#1a1210;--line:#33211b;--ink:#f7eee0;--mute:#a89b8f;--gold:#ffb066;--seal:#c8201c;--total:#1c0d08;--accent:#b9141c;--accent-bright:#f0642a;--ink-on-accent:#fff3e0;--danger:#ff6457}
-html{font-size:15px;scroll-behavior:smooth;scroll-padding-top:6rem;background:var(--bg)}
+html{font-size:clamp(14px,.9vw,18px);scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--bg)}
 *{box-sizing:border-box}
-body{margin:0 auto;padding:1.2rem;min-height:100vh;color:var(--ink);font:1rem/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 420px at 50% -140px,var(--glow),transparent) no-repeat;cursor:var(--page-cursor,auto)}
+body{max-width:2200px;margin:0 auto;padding:clamp(.75rem,1vw,1.2rem);min-height:100vh;color:var(--ink);font:1rem/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(900px 420px at 50% -140px,var(--glow),transparent) no-repeat;cursor:var(--page-cursor,auto)}
 a,button,select,label,summary,input[type=checkbox],input[type=file]{cursor:var(--page-cursor,pointer)}
 input:not([type=checkbox]):not([type=file]){cursor:text}
 h1,h2,.total,.stat b{font-family:"Palatino Linotype","Yu Mincho",Georgia,serif}
@@ -41,9 +41,9 @@ button:disabled{opacity:.45}
 .steps b{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;margin-right:.4rem;border-radius:50%;background:var(--seal);color:var(--ink-on-accent)}
 
 .layout,.craft,.history{display:grid;gap:1.2rem;align-items:start;margin:0 auto}
-.layout{grid-template-columns:1fr 1.2fr 320px}
+.layout{grid-template-columns:minmax(15rem,1fr) minmax(20rem,1.2fr) minmax(16rem,.9fr)}
 .craft{grid-template-columns:repeat(2,minmax(0,1fr));max-width:80rem}
-.history{max-width:56rem}
+.history{grid-template-columns:1fr;max-width:56rem}
 .panel,dialog{min-width:0;padding:1.2rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--seal);border-radius:.8rem;box-shadow:0 12px 30px #0003}
 .head,.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
 .head{justify-content:space-between}.head h2{margin-right:auto}
@@ -89,21 +89,15 @@ button:not(:disabled):active{scale:.96}
 .reveal.in{opacity:1;translate:0}
 #up{position:fixed;right:20px;bottom:20px;z-index:30;width:3.2rem;height:3.2rem;border-radius:50%;opacity:0;pointer-events:none}
 #up.show{opacity:1;pointer-events:auto}
-#spot{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(300px at var(--x,-999px) var(--y,-999px),#e8722a1c,transparent 70%)}
-
-/* 1920x1080: kompakt, drei Spalten */
-:root[data-res="1920"] body{max-width:1840px}
-/* 3440x1440: größere Schrift, breite Spalten */
-:root[data-res="3440"]{font-size:19px}
-:root[data-res="3440"] body{max-width:3320px;padding:1.5rem 2rem}
-:root[data-res="3440"] .layout{grid-template-columns:1.5fr 1.25fr minmax(320px,.65fr);gap:1.8rem}
-:root[data-res="3440"] #grid{grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr))}
-:root[data-res="3440"] .craft{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-:root[data-res="3440"] #recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(26rem,1fr));gap:0 2rem}
-:root[data-res="3440"] .history{max-width:120rem;grid-template-columns:1fr 2fr}
-
-@media(max-width:1200px){:root[data-res] .layout{grid-template-columns:1fr 1fr}.layout aside{grid-column:1/-1}}
-@media(max-width:780px){:root[data-res] .layout,:root[data-res] .craft,:root[data-res] .history{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1800px){
+  .layout{grid-template-columns:minmax(20rem,1.25fr) minmax(30rem,1.2fr) minmax(20rem,.75fr);gap:1.2rem}
+  .craft{max-width:100rem;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .history{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);max-width:90rem}
+  #grid{max-height:none}
+}
+@media(min-width:1000px){.history{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);max-width:90rem}}
+@media(max-width:1050px){.layout{grid-template-columns:repeat(2,minmax(0,1fr))}.layout aside{grid-column:1/-1}}
+@media(max-width:780px){.layout,.craft,.history{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* ---------- Zenkai-Stil ---------- */
 body{font-family:Outfit,"Segoe UI",sans-serif}
@@ -114,7 +108,6 @@ h2{border:0;padding:0}
 .head h2::before{content:"商"}
 .nav{justify-content:flex-start;border-radius:0;border-width:0 0 1px;top:0;margin-inline:-1.2rem;padding-inline:1.2rem;background:color-mix(in srgb,var(--panel) 80%,transparent)}
 .nav a{background:none;border-color:transparent;font-weight:600}
-#res{margin-left:auto}
 .brand{flex-direction:column;text-align:center;gap:.6rem;padding:1.6rem 0}
 .brand h1{text-align:center}
 .logo{width:min(16rem,60vw)}
@@ -157,13 +150,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .layout{align-items:stretch}
 input[type=number]{appearance:textfield}
 input[type=number]::-webkit-inner-spin-button{appearance:none}
-:root[data-res="3440"]{font-size:18px}
-:root[data-res="3440"] body{max-width:2700px}
-:root[data-res] #grid{max-height:none}
-
 /* Logo */
 .logo{width:11rem;height:auto}
-:root[data-res="3440"] .logo{width:12rem}
 
 /* Chakra-Glut und Ninja-inspirierte Details */
 ::selection{color:var(--ink-on-accent);background:var(--seal)}
@@ -184,10 +172,10 @@ body{background-attachment:fixed}
 button.main,button.on,#up{box-shadow:0 7px 22px color-mix(in srgb,var(--seal) 42%,transparent),inset 0 1px 0 #ffffff30}
 button.main:not(:disabled):hover,button.on:not(:disabled):hover,#up:hover{box-shadow:0 9px 30px color-mix(in srgb,var(--seal) 62%,transparent),0 0 22px color-mix(in srgb,var(--accent-bright) 30%,transparent)}
 input:not([type=checkbox]):focus-visible,select:focus-visible{border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 17%,transparent),0 0 18px color-mix(in srgb,var(--gold) 20%,transparent)}
-#spot{background:radial-gradient(360px at var(--x,-999px) var(--y,-999px),color-mix(in srgb,var(--accent-bright) 19%,transparent),transparent 72%)}
+#spot{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(140px at var(--x,-999px) var(--y,-999px),color-mix(in srgb,var(--accent-bright) 19%,transparent),transparent 72%)}
 .total{background:linear-gradient(115deg,color-mix(in srgb,var(--seal) 22%,var(--panel)),var(--panel) 56%,color-mix(in srgb,var(--gold) 9%,var(--panel)));box-shadow:0 0 24px color-mix(in srgb,var(--seal) 12%,transparent)}
 .footer-divider{box-shadow:0 0 14px color-mix(in srgb,var(--seal) 35%,transparent)}
-#theme{min-width:13rem;border-color:color-mix(in srgb,var(--gold) 42%,var(--line));background:var(--panel)}
+#theme{min-width:13rem;margin-left:auto;border-color:color-mix(in srgb,var(--gold) 42%,var(--line));background:var(--panel)}
 
 /* ========================================
    COPYRIGHT FOOTER - iTzSpeedy
@@ -258,6 +246,27 @@ input:not([type=checkbox]):focus-visible,select:focus-visible{border-color:var(-
 
 /* Anpassung für kleinere Bildschirme */
 @media (max-width: 768px) {
+    body {
+        padding: .65rem;
+    }
+
+    .nav {
+        justify-content: center;
+        gap: .35rem;
+        margin-bottom: .55rem;
+        padding: .35rem 0;
+    }
+
+    .nav a {
+        padding: .45rem .7rem;
+        font-size: .88rem;
+    }
+
+    #theme {
+        width: min(100%, 20rem);
+        margin: 0 auto;
+    }
+
     .brand {
         flex-wrap: wrap;
         justify-content: center;
@@ -279,6 +288,62 @@ input:not([type=checkbox]):focus-visible,select:focus-visible{border-color:var(-
     .brand p {
         font-size: .7rem;
         letter-spacing: .1em;
+    }
+
+    .brand::before {
+        inset: -.5rem 0;
+        filter: blur(8px);
+    }
+
+    .logo {
+        width: min(9rem, 42vw);
+    }
+
+    .seal {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.5rem;
+    }
+
+    .steps {
+        gap: .45rem .8rem;
+        font-size: .82rem;
+    }
+
+    .layout,
+    .craft,
+    .history {
+        gap: .75rem;
+    }
+
+    .panel,
+    dialog {
+        padding: .9rem;
+    }
+
+    .fields {
+        gap: .5rem;
+    }
+
+    #grid {
+        grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+        gap: .45rem;
+    }
+
+    .total {
+        margin: .75rem 0;
+        padding: .85rem;
+    }
+
+    .total b {
+        font-size: 1.6rem;
+    }
+
+    #up {
+        right: 12px;
+        bottom: 12px;
+        width: 2.8rem;
+        height: 2.8rem;
     }
 
     .site-footer {
