@@ -1,61 +1,67 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Budget Verlauf</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700&display=swap">
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
-<script src="ui.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="Budgettransfers und Kassenbewegungen für Zenkai DE RP dokumentieren.">
+  <title>Kassenbuch · Zenkai DE RP</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="ui.js"></script>
 </head>
 <body>
-<nav class="nav"><a href="wirtschaftrechner.html">Wirtschaftsrechner</a><a href="herstellung.html">Herstellungsrechner</a><a href="verlauf.html" class="active">Budget Verlauf</a></nav>
-  <div class="brand"><img class="logo" src="logo.png" alt="Zenkai" onload="this.nextElementSibling.remove()" onerror="this.remove()"><span class="seal" aria-hidden="true">忍</span><div><h1>Budget Verlauf</h1><p>Zenkai DE RP · Handel &amp; Wirtschaft</p></div></div>
-<div class="history">
-  <section class="panel">
-    <div class="head"><h2>Neuer Eintrag</h2></div>
-    <div class="fields">
-      <label>Budget (Ryo)<input id="amount" type="number" step="any"></label>
-      <label>An<input id="to"></label>
-      <label>Von<input id="from"></label>
-    </div>
-    <button id="add" class="main wide">Eintragen</button>
-  </section>
-  <section class="panel">
-    <div class="head"><h2>Verlauf <small id="info"></small></h2><button id="copy">Verlauf kopieren</button></div>
-    <div id="list"></div>
-  </section>
-</div>
-<script src="verlauf.js"></script>
-<script src="effects.js"></script>
+  <div class="site-shell">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="wirtschaftrechner.html">Wirtschaft</a>
+      <a href="herstellung.html">Werkstatt</a>
+      <a href="verlauf.html" class="active">Kassenbuch</a>
+    </nav>
 
-<!-- Copyright & Eigentum -->
-<footer class="site-footer">
-    <div class="footer-content">
-        <div class="footer-divider"></div>
+    <header class="hero subpage-hero">
+      <div class="brand">
+        <div class="brand-mark"><img class="logo" src="logo.png" alt="Zenkai"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Zenkai DE RP <span>·</span> Kassenbuch</p>
+          <h1>Budget-Verlauf</h1>
+          <p>Behalte alle Übergaben im Blick – sauber dokumentiert, jederzeit kopierbar.</p>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>記</span><small>JEDER<br>RYO ZÄHLT</small></div>
+    </header>
 
-        <p class="footer-copyright">
-            © 2026 <strong>iTzSpeedy</strong> | Erstellt für
-            <a href="https://discord.gg/zenkaide"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-link">
-                Zenkai DE RP
-            </a>
-        </p>
+    <main class="history">
+      <section class="panel transfer-form" aria-labelledby="transfer-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Kassenbewegung</p><h2 id="transfer-title">Neuer Eintrag</h2></div>
+          <span class="panel-icon" aria-hidden="true">↔</span>
+        </div>
+        <div class="fields">
+          <label>Budget (Ryo)<input id="amount" type="number" step="any" placeholder="0"></label>
+          <label>An<input id="to" autocomplete="name" placeholder="Empfänger"></label>
+          <label>Von<input id="from" autocomplete="name" placeholder="Absender"></label>
+        </div>
+        <button id="add" class="main wide" type="button">Eintrag festhalten</button>
+      </section>
+      <section class="panel ledger" aria-labelledby="ledger-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Alle Bewegungen <span id="info"></span></p><h2 id="ledger-title">Verlauf</h2></div>
+          <button id="copy" type="button">Verlauf kopieren</button>
+        </div>
+        <div id="list" aria-live="polite"></div>
+      </section>
+    </main>
 
-        <p class="footer-rights">
-            Diese Website und ihr Quellcode sind Eigentum von
-            <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.
-        </p>
-
-        <p class="footer-notice">
-            Änderungen, Bearbeitungen und Weiterverbreitung sind
-            ausschließlich mit ausdrücklicher Genehmigung von
-            iTzSpeedy gestattet.
-        </p>
-    </div>
-</footer>
+    <footer class="site-footer">
+      <span class="footer-mark" aria-hidden="true">Z</span>
+      <div class="footer-content">
+        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Erstellt für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer" class="footer-link">Zenkai DE RP</a></p>
+        <p class="footer-rights">Diese Website und ihr Quellcode sind Eigentum von <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.</p>
+        <p class="footer-notice">Änderungen, Bearbeitungen und Weiterverbreitung sind ausschließlich mit ausdrücklicher Genehmigung von <strong>iTzSpeedy</strong> gestattet.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="verlauf.js"></script>
+  <script src="effects.js"></script>
 </body>
 </html>

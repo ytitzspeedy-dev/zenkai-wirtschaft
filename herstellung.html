@@ -1,64 +1,74 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Herstellungsrechner</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;700&display=swap">
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
-<script src="ui.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="Rezepte planen und Herstellungskosten für Zenkai DE RP berechnen.">
+  <title>Werkstatt · Zenkai DE RP</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="ui.js"></script>
 </head>
 <body>
-<nav class="nav"><a href="wirtschaftrechner.html">Wirtschaftsrechner</a><a href="herstellung.html" class="active">Herstellungsrechner</a><a href="verlauf.html">Budget Verlauf</a></nav>
-  <div class="brand"><img class="logo" src="logo.png" alt="Zenkai" onload="this.nextElementSibling.remove()" onerror="this.remove()"><span class="seal" aria-hidden="true">忍</span><div><h1>Herstellungsrechner</h1><p>Zenkai DE RP · Handel &amp; Wirtschaft</p></div></div>
-<div class="craft">
-  <section class="panel">
-    <div class="head"><h2>Rezept anlegen</h2><button id="reset">Neu</button></div>
-    <div class="fields">
-      <label>Name<input id="name" placeholder="z. B. Kunai"></label>
-      <label>Ergibt (Stück)<input id="yield" type="number" min="1" value="1"></label>
-      <label>Verkaufspreis je Stück (optional)<input id="price" type="number" min="0"></label>
-    </div>
-    <div class="row"><select id="pick" class="grow"></select><input id="qty" type="number" min="1" value="1"><button id="add">Zutat dazu</button></div>
-    <div id="parts"></div>
-    <button id="save" class="main wide">Rezept speichern</button>
-  </section>
-  <section class="panel">
-    <div class="head"><h2>Rezepte</h2></div>
-    <div id="recipes"></div>
-  </section>
-</div>
-<script src="art.js"></script>
-<script src="herstellung.js"></script>
-<script src="effects.js"></script>
+  <div class="site-shell">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="wirtschaftrechner.html">Wirtschaft</a>
+      <a href="herstellung.html" class="active">Werkstatt</a>
+      <a href="verlauf.html">Kassenbuch</a>
+    </nav>
 
-<!-- Copyright & Eigentum -->
-<footer class="site-footer">
-    <div class="footer-content">
-        <div class="footer-divider"></div>
+    <header class="hero subpage-hero">
+      <div class="brand">
+        <div class="brand-mark"><img class="logo" src="logo.png" alt="Zenkai"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Zenkai DE RP <span>·</span> Werkstatt</p>
+          <h1>Herstellungs<wbr>rechner</h1>
+          <p>Plane Rezepte, prüfe Materialkosten und übernimm Zutaten direkt in eine Rechnung.</p>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>鍛</span><small>HANDWERK<br>&amp; CHAKRA</small></div>
+    </header>
 
-        <p class="footer-copyright">
-            © 2026 <strong>iTzSpeedy</strong> | Erstellt für
-            <a href="https://discord.gg/zenkaide"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-link">
-                Zenkai DE RP
-            </a>
-        </p>
+    <main class="craft">
+      <section class="panel recipe-form" aria-labelledby="recipe-form-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Neue Formel</p><h2 id="recipe-form-title">Rezept anlegen</h2></div>
+          <button id="reset" class="quiet" type="button">Zurücksetzen</button>
+        </div>
+        <div class="fields">
+          <label>Name<input id="name" placeholder="z. B. Kunai" autocomplete="off"></label>
+          <label>Ergibt (Stück)<input id="yield" type="number" min="1" value="1"></label>
+          <label>Verkaufspreis je Stück<input id="price" type="number" min="0" placeholder="Optional"></label>
+        </div>
+        <div class="row add-row">
+          <select id="pick" class="grow" aria-label="Zutat auswählen"></select>
+          <input id="qty" type="number" min="1" value="1" aria-label="Zutatenmenge">
+          <button id="add" class="main" type="button">Zutat dazu</button>
+        </div>
+        <div id="parts" aria-live="polite"></div>
+        <button id="save" class="main wide" type="button">Rezept speichern</button>
+      </section>
+      <section class="panel recipe-library" aria-labelledby="recipes-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Gespeicherte Formeln</p><h2 id="recipes-title">Deine Rezepte</h2></div>
+          <span class="panel-icon" aria-hidden="true">⚒</span>
+        </div>
+        <div id="recipes"></div>
+      </section>
+    </main>
 
-        <p class="footer-rights">
-            Diese Website und ihr Quellcode sind Eigentum von
-            <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.
-        </p>
-
-        <p class="footer-notice">
-            Änderungen, Bearbeitungen und Weiterverbreitung sind
-            ausschließlich mit ausdrücklicher Genehmigung von
-            iTzSpeedy gestattet.
-        </p>
-    </div>
-</footer>
+    <footer class="site-footer">
+      <span class="footer-mark" aria-hidden="true">Z</span>
+      <div class="footer-content">
+        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Erstellt für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer" class="footer-link">Zenkai DE RP</a></p>
+        <p class="footer-rights">Diese Website und ihr Quellcode sind Eigentum von <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.</p>
+        <p class="footer-notice">Änderungen, Bearbeitungen und Weiterverbreitung sind ausschließlich mit ausdrücklicher Genehmigung von <strong>iTzSpeedy</strong> gestattet.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="art.js"></script>
+  <script src="herstellung.js"></script>
+  <script src="effects.js"></script>
 </body>
 </html>

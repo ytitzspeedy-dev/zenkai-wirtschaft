@@ -7,9 +7,9 @@ const page = location.pathname.split('/').pop() || 'wirtschaftrechner.html';
 
 // Sprungziele für das Mega-Menü
 const menu = [
-  ['wirtschaftrechner.html','Wirtschaftsrechner','Kasse, Inventar und Rechnungen',[['.kasse','Wirtschaftskasse'],['.inventory','Gegenstände'],['main','Rechnung'],['aside','Gespeichert']]],
-  ['herstellung.html','Herstellungsrechner','Rezepte und Materialkosten',[['.craft>:nth-child(1)','Rezept anlegen'],['.craft>:nth-child(2)','Rezepte']]],
-  ['verlauf.html','Budget Verlauf','Wer hat wem wie viel gegeben',[['.history>:nth-child(1)','Neuer Eintrag'],['.history>:nth-child(2)','Verlauf']]]
+  ['wirtschaftrechner.html','Wirtschaft','Waren, Kasse und Rechnungen',[['.kasse','Wirtschaftskasse'],['.inventory','Warenlager'],['main','Rechnung'],['aside','Gespeicherte Rechnungen']]],
+  ['herstellung.html','Werkstatt','Rezepte und Materialkosten',[['.craft>:nth-child(1)','Rezept anlegen'],['.craft>:nth-child(2)','Rezepte']]],
+  ['verlauf.html','Kassenbuch','Budgetbewegungen nachvollziehen',[['.history>:nth-child(1)','Neuer Eintrag'],['.history>:nth-child(2)','Verlauf']]]
 ];
 menu.forEach(([file,,,links]) => { if (file === page) links.forEach(([sel], n) => { const el = document.querySelector(sel); if (el) el.id = 'teil' + n; }); });
 
