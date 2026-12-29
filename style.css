@@ -163,3 +163,81 @@ input[type=number]::-webkit-inner-spin-button{appearance:none}
 :root[data-res="3440"] .logo{width:12rem}
 :root[data-theme=light] .logo{padding:.6rem .9rem;border-radius:1rem;background:#1b100c}
 :root[data-theme=light] html,:root[data-theme=light] body{color:var(--ink)}
+
+/* ========================================
+   COPYRIGHT FOOTER - iTzSpeedy
+   Zenkai DE RP
+======================================== */
+
+.site-footer {
+    width: 100%;
+    margin-top: 50px;
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(20, 5, 5, 0.95)
+    );
+    color: #a89b8f;
+    font-family: "Outfit", sans-serif;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-divider {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 25px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c8201c,
+        #ffb066,
+        #c8201c,
+        transparent
+    );
+}
+
+.footer-copyright {
+    font-size: 14px;
+    color: #f7eee0;
+    margin-bottom: 10px;
+}
+
+.footer-copyright strong {
+    color: #ffb066;
+}
+
+.footer-rights {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.footer-notice {
+    font-size: 11px;
+    color: #8f8178;
+    line-height: 1.6;
+}
+
+.site-footer strong {
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 25px 15px;
+    }
+
+    .footer-copyright {
+        font-size: 12px;
+    }
+
+    .footer-rights,
+    .footer-notice {
+        font-size: 10px;
+    }
+}
