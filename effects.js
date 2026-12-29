@@ -24,15 +24,20 @@ document.addEventListener('click', e => { if (!nav.contains(e.target) || e.targe
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
 
-// Auflösung und Hell/Dunkel
+// Auflösung und Designauswahl
 const root = document.documentElement;
-nav.insertAdjacentHTML('beforeend', '<select id="res" aria-label="Auflösung"><option value="1920">1920x1080</option><option value="3440">3440x1440</option></select><button type="button" id="theme"></button>');
+nav.insertAdjacentHTML('beforeend', '<select id="res" aria-label="Auflösung"><option value="1920">1920x1080</option><option value="3440">3440x1440</option></select><select id="theme" aria-label="Design auswählen"><option value="suiton">Suiton (Wasser)</option><option value="katon">Katon (Feuer)</option><option value="raiton">Raiton (Blitze)</option><option value="doton">Doton (Erde)</option><option value="futon">Futon (Luft)</option><option value="zenkai">Zenkai – Das Standard Design</option></select>');
 const res = document.getElementById('res'), theme = document.getElementById('theme');
-const label = () => theme.textContent = root.dataset.theme === 'light' ? '🌙 Dunkel' : '☀️ Hell';
 const keep = () => { try { localStorage.setItem('ui', JSON.stringify({res:root.dataset.res, theme:root.dataset.theme})); } catch {} };
-res.value = root.dataset.res; label();
+const updateCursor = () => {
+  const styles = getComputedStyle(root);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><path d="M3 2 L22 12 L13.5 14 L11 23 Z" fill="${styles.getPropertyValue('--accent-bright').trim()}" stroke="${styles.getPropertyValue('--ink').trim()}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  root.style.setProperty('--page-cursor', `url("data:image/svg+xml,${encodeURIComponent(svg)}") 3 2, auto`);
+};
+res.value = root.dataset.res; theme.value = root.dataset.theme;
+updateCursor();
 res.onchange = () => { root.dataset.res = res.value; keep(); };
-theme.onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; label(); keep(); };
+theme.onchange = () => { root.dataset.theme = theme.value; updateCursor(); keep(); };
 
 // Zurück nach oben
 add('<button type="button" id="up" aria-label="Nach oben">↑</button>');
