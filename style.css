@@ -1,10 +1,10 @@
 /* Zenkei DE RP */
 :root{color-scheme:dark;--bg:#050302;--glow:#4a170c;--panel:#0e0a09;--field:#1a1210;--line:#33211b;--ink:#f7eee0;--mute:#a89b8f;--gold:#ffb066;--seal:#c8201c;--total:#1c0d08;--accent:#b9141c;--accent-bright:#f0642a;--ink-on-accent:#fff3e0;--danger:#ff6457}
-:root[data-theme=suiton]{--bg:#06131b;--glow:#0b455c;--panel:#0b1e29;--field:#102b38;--line:#205062;--ink:#e8f8ff;--mute:#91b7c5;--gold:#83e7f5;--seal:#087d9f;--total:#092a37;--accent:#086c91;--accent-bright:#27c5df;--ink-on-accent:#f1fdff;--danger:#ff7080}
-:root[data-theme=katon]{--bg:#100604;--glow:#681c11;--panel:#1b0d0a;--field:#29120d;--line:#54251a;--ink:#fff0df;--mute:#c39b88;--gold:#ffc06a;--seal:#d33120;--total:#2b100a;--accent:#a91f12;--accent-bright:#ff672c;--ink-on-accent:#fff4e8;--danger:#ff6258}
-:root[data-theme=raiton]{--bg:#08091a;--glow:#34227d;--panel:#10132a;--field:#191d3b;--line:#343972;--ink:#f1efff;--mute:#a9add1;--gold:#f6de78;--seal:#674be4;--total:#141735;--accent:#5138c6;--accent-bright:#a887ff;--ink-on-accent:#fffaff;--danger:#ff6c9a}
-:root[data-theme=doton]{--bg:#111008;--glow:#46401a;--panel:#1d1a10;--field:#2a2618;--line:#51482c;--ink:#f5efd9;--mute:#b7ad8e;--gold:#d7b666;--seal:#77843c;--total:#28210f;--accent:#626d2b;--accent-bright:#c4a34d;--ink-on-accent:#fff9e9;--danger:#df7255}
-:root[data-theme=futon]{--bg:#081311;--glow:#1d5848;--panel:#10201d;--field:#192d29;--line:#31584d;--ink:#eaf7ed;--mute:#a3c3af;--gold:#a9e8b1;--seal:#328a73;--total:#122923;--accent:#24735f;--accent-bright:#91dba0;--ink-on-accent:#f2fff4;--danger:#ff7880}
+:root[data-theme=suiton]{--bg:#030b17;--glow:#071d48;--panel:#08172a;--field:#0c2340;--line:#18375e;--ink:#e5efff;--mute:#91a8c8;--gold:#75a9e8;--seal:#1453a2;--total:#091a32;--accent:#0b3978;--accent-bright:#2674c8;--ink-on-accent:#f1f7ff;--danger:#ff7080}
+:root[data-theme=katon]{--bg:#100306;--glow:#650919;--panel:#1b080d;--field:#2c0d15;--line:#5b1725;--ink:#fff0f1;--mute:#c99ba2;--gold:#ff6e7b;--seal:#e21d36;--total:#2b0910;--accent:#c40d28;--accent-bright:#ff304b;--ink-on-accent:#fff5f5;--danger:#ff6970}
+:root[data-theme=raiton]{--bg:#050d17;--glow:#06345c;--panel:#091a2a;--field:#102b40;--line:#1b4d70;--ink:#eaf8ff;--mute:#9cbed2;--gold:#62e7ff;--seal:#0788c5;--total:#08243b;--accent:#006fae;--accent-bright:#24cfff;--ink-on-accent:#f3fcff;--danger:#ff6c9a}
+:root[data-theme=doton]{--bg:#100b07;--glow:#49301b;--panel:#1e160f;--field:#2c2117;--line:#59432f;--ink:#f5ebdf;--mute:#b9a58f;--gold:#c69b70;--seal:#8a5c35;--total:#281a10;--accent:#704927;--accent-bright:#c18b56;--ink-on-accent:#fff8ee;--danger:#df7255}
+:root[data-theme=futon]{--bg:#07111b;--glow:#284b69;--panel:#101d2a;--field:#1a2b3b;--line:#3a5c77;--ink:#f0f8ff;--mute:#a9c1d4;--gold:#d5edff;--seal:#70afd9;--total:#132638;--accent:#4f91bc;--accent-bright:#d8f1ff;--ink-on-accent:#122333;--danger:#ff7880}
 :root[data-theme=zenkai]{--bg:#050302;--glow:#4a170c;--panel:#0e0a09;--field:#1a1210;--line:#33211b;--ink:#f7eee0;--mute:#a89b8f;--gold:#ffb066;--seal:#c8201c;--total:#1c0d08;--accent:#b9141c;--accent-bright:#f0642a;--ink-on-accent:#fff3e0;--danger:#ff6457}
 html{font-size:clamp(14px,.9vw,18px);scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--bg)}
 *{box-sizing:border-box}
@@ -132,6 +132,22 @@ html{overflow-x:clip;background:radial-gradient(ellipse 70% 420px at 50% 0,color
 body{isolation:isolate;padding-top:0;background:radial-gradient(ellipse 58rem 30rem at 50% -5rem,color-mix(in srgb,var(--seal) 24%,transparent),transparent 72%),radial-gradient(ellipse 30rem 22rem at 8% 30%,color-mix(in srgb,var(--accent-bright) 8%,transparent),transparent 76%),radial-gradient(ellipse 34rem 28rem at 92% 72%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 76%,var(--seal) 24%),var(--bg) 42rem)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--gold) 72%,transparent) 1px,transparent 2px),radial-gradient(color-mix(in srgb,var(--accent-bright) 52%,transparent) 1px,transparent 2px),repeating-linear-gradient(125deg,transparent 0 110px,color-mix(in srgb,var(--line) 12%,transparent) 111px 112px);background-size:233px 311px,157px 199px,100% 100%;opacity:.35;animation:emberDrift 24s linear infinite}
 @keyframes emberDrift{to{background-position:18px -311px,-24px -199px,0 0}}
+:root[data-theme=raiton] body::after,
+:root[data-theme=katon] body::after,
+:root[data-theme=suiton] body::after,
+:root[data-theme=futon] body::after,
+:root[data-theme=doton] body::after{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen}
+:root[data-theme=raiton] body::after{clip-path:polygon(55% 0,49% 31%,57% 31%,42% 74%,53% 55%,46% 55%,62% 0);background:linear-gradient(180deg,color-mix(in srgb,var(--accent-bright) 65%,transparent),color-mix(in srgb,var(--accent) 20%,transparent));filter:drop-shadow(0 0 24px var(--accent-bright));animation:raitonFlash 7s steps(1,end) infinite}
+:root[data-theme=katon] body::after{background:radial-gradient(ellipse 18% 52% at 18% 108%,color-mix(in srgb,var(--accent-bright) 48%,transparent),transparent 74%),radial-gradient(ellipse 22% 62% at 52% 112%,color-mix(in srgb,var(--seal) 46%,transparent),transparent 72%),radial-gradient(ellipse 17% 50% at 84% 110%,color-mix(in srgb,var(--accent-bright) 42%,transparent),transparent 74%);transform-origin:bottom;animation:katonFlare 8s ease-in-out infinite alternate}
+:root[data-theme=suiton] body::after{background:repeating-radial-gradient(ellipse at 50% 112%,transparent 0 8rem,color-mix(in srgb,var(--accent-bright) 16%,transparent) 8.1rem 8.2rem,transparent 8.3rem 11rem),radial-gradient(ellipse 72% 25% at 50% 112%,color-mix(in srgb,var(--seal) 28%,transparent),transparent 75%);animation:suitonWave 16s ease-in-out infinite alternate}
+:root[data-theme=futon] body::after{background:repeating-linear-gradient(158deg,transparent 0 9rem,color-mix(in srgb,var(--accent-bright) 9%,transparent) 9.1rem 9.25rem,transparent 9.4rem 15rem),radial-gradient(ellipse 80% 24% at 50% 100%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 76%);animation:futonBreeze 18s ease-in-out infinite alternate}
+:root[data-theme=doton] body::after{background:repeating-linear-gradient(35deg,transparent 0 5.8rem,color-mix(in srgb,var(--gold) 8%,transparent) 5.9rem 6rem,transparent 6.1rem 10rem),repeating-linear-gradient(133deg,transparent 0 8rem,color-mix(in srgb,var(--line) 16%,transparent) 8.1rem 8.2rem,transparent 8.3rem 13rem);animation:dotonRumble 20s ease-in-out infinite alternate}
+@keyframes raitonFlash{0%,87%,100%{opacity:.12}88%{opacity:.68}89%{opacity:.2}91%{opacity:.82}93%{opacity:.1}}
+@keyframes katonFlare{from{opacity:.22;transform:scaleY(.94)}to{opacity:.48;transform:scaleY(1.04)}}
+@keyframes suitonWave{from{opacity:.18;background-position:0 0,0 0}to{opacity:.4;background-position:0 -8rem,0 0}}
+@keyframes futonBreeze{from{opacity:.12;transform:translateX(-1.5%)}to{opacity:.34;transform:translateX(1.5%)}}
+@keyframes dotonRumble{from{opacity:.13;transform:translateY(-.3%)}to{opacity:.28;transform:translateY(.3%)}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
 /* Navigation randlos */
 .nav{top:0;margin:0 0 .8rem;padding:.6rem 0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:color-mix(in srgb,var(--panel) 80%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}

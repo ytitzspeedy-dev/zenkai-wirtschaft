@@ -7,21 +7,21 @@ const leaf = (x,y,r,f) => `<g transform="rotate(${r} ${x} ${y})">${E(x,y,6,17,f)
 const many = (pts,fn) => pts.map(p => fn(...[].concat(p))).join('');
 const log = (x,y) => P(`M${x} ${y-14}h34v28H${x}Z`,'#7a4a24')+E(x+34,y,8,14,'#6b3f1e')+E(x,y,11,14,'#d9a566')+E(x,y,6,8,'none','stroke="#8a5a2c" stroke-width="2"');
 const art = {
- 'Chakra-Metall': P('M16 62 40 26 74 20 86 42 60 80 30 82Z','#2b2350')+P('M40 26 74 20 62 48 34 56Z','#4a3c8c')+E(52,48,14,14,'none','stroke="#7fe6ff" stroke-width="4"')+E(52,48,5,5,'#e8fbff')+P('M30 72 45 60M66 62 78 42','none','stroke="#b78bff" stroke-width="3"'),
- 'Eisenbarren': bar('#c3c8ce','#767d86','#8d949d'),
- 'Titanbarren': bar('#eef4fb','#8fa0b5','#aebccd'),
- 'Goldbarren': bar('#ffe36b','#b87a0c','#dc9f1b'),
+ 'Chakra-Metall': bar('#b8f4ff','#1686bf','#145477')+P('M24 56 58 37 78 44','none','stroke="#e5fbff" stroke-width="2" opacity=".9"')+E(54,51,5,5,'#fff'),
+ 'Eisenbarren': bar('#e7edf2','#707c88','#a1adb8')+P('M27 56 58 39 75 45','none','stroke="#fff" stroke-width="2" opacity=".75"'),
+ 'Titanbarren': bar('#eaf8ff','#6b91ad','#adc8da')+P('M27 56 58 39 75 45','none','stroke="#fff" stroke-width="2" opacity=".9"'),
+ 'Goldbarren': bar('#fff184','#a96608','#d48b12')+P('M27 56 58 39 75 45','none','stroke="#fff9cf" stroke-width="2" opacity=".9"'),
  'Eisenerz': rock('#8b847f','#5c5552','#3d3937','#c4744a'),
  'Titanerz': rock('#9aa6b4','#626d7c','#414a57','#d5ecff'),
  'Goldnugget': rock('#ffe979','#e3a81d','#a86f0b','#fff6bf'),
  'Kupfer': rock('#f0a476','#b8653a','#80401f','#63b59a'),
  'Kohle': rock('#4a4a50','#242428','#111114','#8a8a96'),
  'Steinsalz': rock('#fff6f1','#efd3c8','#cfa99d','#fff'),
- 'Harz': rock('#ffc14d','#e2720f','#a9420a','#fff0b0')+E(36,82,16,6,'#f08a18'),
+ 'Harz': P('M50 12C42 25 27 43 27 58a23 23 0 0 0 46 0C73 43 58 25 50 12Z','#e77c12')+P('M48 27C40 39 36 46 36 54','none','stroke="#fff1b8" stroke-width="5" stroke-linecap="round" opacity=".8"')+E(57,62,10,7,'#ffbb36'),
  'Holz': log(22,70)+log(46,70)+log(34,42),
  'Fell': P('M50 12 62 24 82 20 76 40 90 54 74 62 78 84 60 76 50 90 40 76 22 84 26 62 10 54 24 40 18 20 38 24Z','#a8713f')+E(50,50,18,27,'#d8ac78')+E(50,48,7,18,'#f0d4a8'),
- 'Exemplare': P('M20 26 72 16 84 70 32 82Z','#8a5b33')+P('M24 24 74 16 82 66 32 76Z','#f1e2bd')+P('M52 30V66','none','stroke="#56783a" stroke-width="3"')+many([[45,46,-40],[60,52,40]],(x,y,r)=>leaf(x,y,r,'#729a45'))+E(52,30,8,8,'#9a5fb5'),
- 'Fleisch': P('M20 56C14 30 40 18 62 26S92 56 76 72 26 84 20 56Z','#b8323a')+P('M32 52C34 36 52 34 62 42S70 64 56 66 30 66 32 52Z','#e0676a')+E(48,52,8,7,'#f6e7d3'),
+ 'Exemplare': P('M36 36H64L61 75Q60 81 55 81H45Q40 81 39 75Z','#579657','opacity=".45"')+P('M37 67Q50 61 63 67V75Q62 81 56 81H44Q38 81 37 75Z','#795036')+P('M50 68V43M50 55 42 45M50 59 58 48','none','stroke="#76ad53" stroke-width="3" stroke-linecap="round"')+leaf(42,45,-45,'#84bd59')+leaf(58,48,45,'#a4cf68')+leaf(50,40,0,'#8ec35e')+P('M34 27H66V33H34Z','#a7dce5')+P('M36 33H64L61 76Q60 82 55 82H45Q40 82 39 76Z','none','stroke="#bfeaf2" stroke-width="3"')+P('M40 39V67','none','stroke="#fff" stroke-width="2" opacity=".7"'),
+ 'Fleisch': P('M60 60 80 80','none','stroke="#f5ead7" stroke-width="10" stroke-linecap="round"')+E(79,78,6,6,'#fff3df')+E(86,85,5,5,'#fff3df')+P('M20 48C15 34 27 20 43 19 59 17 72 28 73 42 77 52 69 60 60 65 47 72 29 64 23 57Z','#b62332')+P('M29 43C31 31 42 26 52 29','none','stroke="#ff9191" stroke-width="5" stroke-linecap="round" opacity=".75"')+E(55,52,6,4,'#e95d63'),
  'Lachs': P('M12 50C28 26 58 26 72 46L90 30 86 52 90 72 72 56C56 76 28 74 12 50Z','#e98772')+P('M12 50C28 26 58 26 72 46 50 42 28 44 12 50Z','#5f7481')+E(27,47,3,3,'#111')+P('M40 38Q48 50 40 64','none','stroke="#b95a4a" stroke-width="2"'),
  'Lavendel': P('M50 90 34 30M50 90V20M50 90 68 30','none','stroke="#5c8a46" stroke-width="3"')+many([[34,30],[50,20],[68,30]],(x,y)=>many([0,1,2,3,4],n=>E(x+(n%2?4:-4),y+n*7,5,6,n%2?'#8e6bc9':'#b294e6'))),
  'Bambussprosse': P('M50 10C72 36 76 66 68 86H32C24 66 28 36 50 10Z','#c9b26a')+P('M32 86C30 62 42 46 62 34 56 56 52 74 54 86Z','#8f7a3d')+P('M68 86C68 70 60 60 40 48 46 64 46 76 44 86Z','#a99a4c'),
@@ -30,7 +30,7 @@ const art = {
 };
 // Verlauf, Kontur, Leuchten und Glanz für jedes Symbol
 const mix = (hex,to,t) => { let h = hex.slice(1); if (h.length === 3) h = [...h].map(c => c+c).join(''); return '#' + [0,2,4].map(i => Math.round(parseInt(h.slice(i,i+2),16)*(1-t) + to*t).toString(16).padStart(2,'0')).join(''); };
-const glows = {'Chakra-Metall':'#8f6bff','Goldbarren':'#ffd23f','Goldnugget':'#ffd23f','Harz':'#ff9a2e','Wildhonig':'#ffc83d','Lavendel':'#b294e6','Titanbarren':'#bfe0ff','Titanerz':'#7fc4ff'};
+const glows = {'Chakra-Metall':'#21bfff','Eisenbarren':'#b6d8ee','Titanbarren':'#9bdfff','Goldbarren':'#ffe24d','Goldnugget':'#ffd23f','Harz':'#ff9a2e','Wildhonig':'#ffc83d','Lavendel':'#b294e6','Titanerz':'#7fc4ff'};
 const star = (x,y,r) => P(`M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z`,'#fff');
 const artUrl = n => {
   let defs = '', k = 0;
