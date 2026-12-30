@@ -26,6 +26,18 @@ function applyTheme(theme) {
 
 applyTheme(themes.has(settings.theme) ? settings.theme : 'zenkai');
 
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let pointerFrame = 0;
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || pointerFrame) return;
+    pointerFrame = window.requestAnimationFrame(() => {
+      root.style.setProperty('--pointer-x', `${event.clientX}px`);
+      root.style.setProperty('--pointer-y', `${event.clientY}px`);
+      pointerFrame = 0;
+    });
+  }, {passive: true});
+}
+
 selector.addEventListener('change', () => {
   if (!themes.has(selector.value)) {
     console.error(`Unbekanntes Chakra-Design: ${selector.value}`);
