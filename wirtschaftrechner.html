@@ -3,73 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080706">
-  <meta name="description" content="Wirtschaft, Inventar und Rechnungen für Zenkai DE RP verwalten.">
+  <meta name="theme-color" content="#151816">
+  <meta name="description" content="Warenbestand, Rechnungen und Kassenstand der Zenkai-Wirtschaft verwalten.">
   <title>Wirtschaft · Zenkai DE RP</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
-  <script src="ui.js"></script>
 </head>
 <body>
   <div class="site-shell">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="wirtschaftrechner.html" class="active">Wirtschaft</a>
-      <a href="herstellung.html">Werkstatt</a>
-      <a href="verlauf.html">Kassenbuch</a>
+      <a class="nav-brand" href="wirtschaftrechner.html" aria-label="Zenkai Wirtschaft – Startseite">
+        <img src="logo.png" alt="">
+        <span><strong>ZENKAI</strong><small>WIRTSCHAFT</small></span>
+      </a>
+      <div class="nav-links">
+        <a class="active" href="wirtschaftrechner.html" aria-current="page"><span>01</span> Wirtschaft</a>
+        <a href="herstellung.html"><span>02</span> Werkstatt</a>
+        <a href="verlauf.html"><span>03</span> Kassenbuch</a>
+      </div>
+      <span class="nav-status"><i></i> Lokale Daten</span>
     </nav>
 
-    <header class="hero top">
-      <div class="brand">
-        <div class="brand-mark"><img class="logo" src="logo.png" alt="Zenkai"></div>
-        <div class="hero-copy">
-          <p class="eyebrow">Zenkai DE RP <span>·</span> Wirtschaftssystem</p>
-          <h1>Wirtschafts<wbr>rechner</h1>
-          <p>Dein Überblick über Waren, Rechnungen und den Bestand der Wirtschaft.</p>
-        </div>
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow"><span class="section-number">01</span> FINANZEN <span class="eyebrow-divider">/</span> ÜBERSICHT</p>
+        <h1>Wirtschaft</h1>
+        <p class="lead">Bestand, Kasse und Abrechnung an einem Ort.</p>
       </div>
-      <section class="kasse" aria-label="Wirtschaftskasse">
-        <label class="stat">
-          <span class="stat-label"><span class="stat-icon" aria-hidden="true">◈</span> Budget der Wirtschaft</span>
-          <input id="eco" type="number" step="any" placeholder="0" aria-label="Budget der Wirtschaft in Ryo">
-        </label>
-        <label class="stat">
-          <span class="stat-label"><span class="stat-icon" aria-hidden="true">◎</span> Aktueller Kontostand</span>
-          <input id="account" type="number" step="any" placeholder="0" aria-label="Aktueller Kontostand in Ryo">
-        </label>
-        <div class="stat stat-diff">
-          <span class="stat-label"><span class="stat-icon" aria-hidden="true">↗</span> Differenz</span>
-          <b id="diff"></b>
-        </div>
-      </section>
+      <p class="page-note"><span class="page-note-label">WÄHRUNG</span><strong>Ryo</strong></p>
     </header>
 
-    <ol class="steps" aria-label="So funktioniert der Rechner">
-      <li><span>01</span> Ware wählen</li>
-      <li><span>02</span> Rechnung prüfen</li>
-      <li><span>03</span> Speichern oder teilen</li>
-    </ol>
+    <section class="kasse" aria-label="Wirtschaftskasse">
+      <label class="stat">
+        <span class="stat-label"><span class="stat-icon">◈</span> Budget der Wirtschaft</span>
+        <span class="stat-input"><input id="eco" type="number" step="any" placeholder="0" aria-label="Budget der Wirtschaft in Ryo"><small>RYO</small></span>
+      </label>
+      <label class="stat">
+        <span class="stat-label"><span class="stat-icon">◎</span> Aktueller Kontostand</span>
+        <span class="stat-input"><input id="account" type="number" step="any" placeholder="0" aria-label="Aktueller Kontostand in Ryo"><small>RYO</small></span>
+      </label>
+      <div class="stat stat-diff">
+        <span class="stat-label"><span class="stat-icon">↗</span> Differenz</span>
+        <b id="diff"></b>
+      </div>
+    </section>
 
-    <div class="layout">
+    <main class="layout">
       <section class="panel inventory" aria-labelledby="inventory-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Warenlager</p><h2 id="inventory-title">Gegenstände <small id="count"></small></h2></div>
-          <button id="new" class="main" type="button"><span aria-hidden="true">＋</span> Neuer Eintrag</button>
+          <div>
+            <p class="eyebrow">Warenlager</p>
+            <h2 id="inventory-title">Gegenstände <small id="count"></small></h2>
+          </div>
+          <button id="new" class="main" type="button">＋ Neuer Eintrag</button>
         </div>
         <div class="row inventory-tools">
-          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" class="grow" placeholder="Im Inventar suchen" aria-label="Gegenstände suchen"></label>
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" class="grow" placeholder="Gegenstand suchen" aria-label="Gegenstände suchen"></label>
           <div class="switch" aria-label="Inventar-Ansicht">
             <button id="vList" type="button">Liste</button>
             <button id="vInv" type="button">Kacheln</button>
           </div>
         </div>
-        <label class="check"><input id="showOff" type="checkbox"> Deaktivierte Einträge anzeigen</label>
+        <label class="check"><input id="showOff" type="checkbox"> Deaktivierte anzeigen</label>
         <div id="grid"></div>
-        <p class="hint">Anklicken fügt eine Einheit hinzu. Rechtsklick öffnet die Bearbeitung.</p>
+        <p class="hint">Eintrag anklicken, um ihn der Rechnung hinzuzufügen. Rechtsklick öffnet die Bearbeitung.</p>
       </section>
 
-      <main class="panel calculator" aria-labelledby="bill-title">
+      <section class="panel calculator" aria-labelledby="bill-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Transaktion <span id="info"></span></p><h2 id="bill-title">Neue Rechnung</h2></div>
+          <div>
+            <p class="eyebrow">Neue Transaktion <span class="eyebrow-divider">/</span> <span id="info"></span></p>
+            <h2 id="bill-title">Rechnung erstellen</h2>
+          </div>
           <button id="clear" class="quiet danger" type="button">Leeren</button>
         </div>
         <div class="row add-row">
@@ -77,26 +82,29 @@
           <input id="qty" type="number" min="1" value="1" aria-label="Menge">
           <button id="add" class="main" type="button">Hinzufügen</button>
         </div>
-        <button id="load" class="text-button" type="button">＋ Positionen aus Text laden</button>
+        <button id="load" class="text-button" type="button">＋ Positionen aus Text übernehmen</button>
         <div id="cart" aria-live="polite"></div>
         <div class="total"><span>Rechnungsbetrag</span><b id="total"></b></div>
         <div class="fields">
           <label>Budget (Ryo)<input id="budget" type="number" min="0" placeholder="0"></label>
           <label>Ausgestellt von<input id="from" autocomplete="name" placeholder="Name"></label>
-          <label>Entgegengenommen von<input id="to" placeholder="Name"></label>
+          <label>Entgegengenommen von<input id="to" autocomplete="name" placeholder="Name"></label>
         </div>
         <div class="budget-track" aria-label="Budgetverbrauch"><div class="bar"><div id="fill"></div></div></div>
         <div class="balance"><span id="restName">Rückgeld</span><b id="rest"></b></div>
         <div class="row export-row">
           <button id="bill" class="main" type="button">Rechnung kopieren</button>
           <label class="category-select"><span>Kategorie</span><select id="cat"><option>Material</option><option>Waffen</option><option>Nahrung</option><option>Sonstiges</option></select></label>
-          <button id="log" type="button">Eintrag kopieren</button>
+          <button id="log" type="button">Kassenbucheintrag kopieren</button>
         </div>
-      </main>
+      </section>
 
       <aside class="panel saved-panel" aria-labelledby="saved-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Deine Sammlung</p><h2 id="saved-title">Gespeicherte Rechnungen</h2></div>
+          <div>
+            <p class="eyebrow">Archiv</p>
+            <h2 id="saved-title">Gespeicherte Rechnungen</h2>
+          </div>
           <span class="panel-icon" aria-hidden="true">▤</span>
         </div>
         <div class="row save-row">
@@ -109,14 +117,13 @@
           <button id="merge" class="wide" type="button">Auswahl zusammenführen</button>
         </div>
       </aside>
-    </div>
+    </main>
 
     <footer class="site-footer">
-      <span class="footer-mark" aria-hidden="true">Z</span>
+      <span class="footer-mark">Z</span>
       <div class="footer-content">
-        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Erstellt für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer" class="footer-link">Zenkai DE RP</a></p>
-        <p class="footer-rights">Diese Website und ihr Quellcode sind Eigentum von <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.</p>
-        <p class="footer-notice">Änderungen, Bearbeitungen und Weiterverbreitung sind ausschließlich mit ausdrücklicher Genehmigung von <strong>iTzSpeedy</strong> gestattet.</p>
+        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer">Zenkai DE RP</a></p>
+        <p>Wirtschaftsübersicht · Angaben werden lokal in diesem Browser gespeichert.</p>
       </div>
     </footer>
   </div>
@@ -133,7 +140,5 @@
   </dialog>
   <script src="art.js"></script>
   <script src="script.js"></script>
-  <script src="auth.js?v=3"></script>
-  <script src="effects.js"></script>
 </body>
 </html>

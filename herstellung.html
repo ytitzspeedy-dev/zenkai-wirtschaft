@@ -3,37 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080706">
+  <meta name="theme-color" content="#151816">
   <meta name="description" content="Rezepte planen und Herstellungskosten für Zenkai DE RP berechnen.">
   <title>Werkstatt · Zenkai DE RP</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
-  <script src="ui.js"></script>
 </head>
 <body>
   <div class="site-shell">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="wirtschaftrechner.html">Wirtschaft</a>
-      <a href="herstellung.html" class="active">Werkstatt</a>
-      <a href="verlauf.html">Kassenbuch</a>
+      <a class="nav-brand" href="wirtschaftrechner.html" aria-label="Zenkai Wirtschaft – Startseite">
+        <img src="logo.png" alt="">
+        <span><strong>ZENKAI</strong><small>WIRTSCHAFT</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="wirtschaftrechner.html"><span>01</span> Wirtschaft</a>
+        <a class="active" href="herstellung.html" aria-current="page"><span>02</span> Werkstatt</a>
+        <a href="verlauf.html"><span>03</span> Kassenbuch</a>
+      </div>
+      <span class="nav-status"><i></i> Lokale Daten</span>
     </nav>
 
-    <header class="hero subpage-hero">
-      <div class="brand">
-        <div class="brand-mark"><img class="logo" src="logo.png" alt="Zenkai"></div>
-        <div class="hero-copy">
-          <p class="eyebrow">Zenkai DE RP <span>·</span> Werkstatt</p>
-          <h1>Herstellungs<wbr>rechner</h1>
-          <p>Plane Rezepte, prüfe Materialkosten und übernimm Zutaten direkt in eine Rechnung.</p>
-        </div>
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow"><span class="section-number">02</span> PRODUKTION <span class="eyebrow-divider">/</span> KALKULATION</p>
+        <h1>Werkstatt</h1>
+        <p class="lead">Rezepte planen, Materialbedarf prüfen und Kosten sauber kalkulieren.</p>
       </div>
-      <div class="hero-stamp" aria-hidden="true"><span>鍛</span><small>HANDWERK<br>&amp; CHAKRA</small></div>
+      <p class="page-note"><span class="page-note-label">WERKZEUG</span><strong>Herstellung</strong></p>
     </header>
 
     <main class="craft">
       <section class="panel recipe-form" aria-labelledby="recipe-form-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Neue Formel</p><h2 id="recipe-form-title">Rezept anlegen</h2></div>
+          <div><p class="eyebrow">Rezeptur</p><h2 id="recipe-form-title">Rezept anlegen</h2></div>
           <button id="reset" class="quiet" type="button">Zurücksetzen</button>
         </div>
         <div class="fields">
@@ -44,41 +47,38 @@
         <div class="row add-row">
           <select id="pick" class="grow" aria-label="Zutat auswählen"></select>
           <input id="qty" type="number" min="1" value="1" aria-label="Zutatenmenge">
-          <button id="add" class="main" type="button">Zutat dazu</button>
+          <button id="add" class="main" type="button">Zutat hinzufügen</button>
         </div>
         <div id="parts" aria-live="polite"></div>
         <button id="save" class="main wide" type="button">Rezept speichern</button>
       </section>
       <section class="panel recipe-library" aria-labelledby="recipes-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Gespeicherte Formeln</p><h2 id="recipes-title">Deine Rezepte</h2></div>
+          <div><p class="eyebrow">Rezeptbuch</p><h2 id="recipes-title">Gespeicherte Rezepte</h2></div>
           <span class="panel-icon" aria-hidden="true">⚒</span>
         </div>
         <div id="recipes"></div>
       </section>
       <aside class="panel material-panel" aria-labelledby="materials-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Warenbedarf</p><h2 id="materials-title">Aktuelle Materialliste <small id="neededCount"></small></h2></div>
+          <div><p class="eyebrow">Materialbedarf</p><h2 id="materials-title">Aktuelle Rechnung <small id="neededCount"></small></h2></div>
           <span class="panel-icon" aria-hidden="true">▤</span>
         </div>
-        <p class="hint">Alle Zutaten deiner aktuellen Rechnung auf einen Blick.</p>
+        <p class="hint">Zutaten aus der aktuellen Rechnung auf einen Blick.</p>
         <div id="needed" aria-live="polite"></div>
         <a class="text-button" href="wirtschaftrechner.html">Zur Rechnung <span aria-hidden="true">→</span></a>
       </aside>
     </main>
 
     <footer class="site-footer">
-      <span class="footer-mark" aria-hidden="true">Z</span>
+      <span class="footer-mark">Z</span>
       <div class="footer-content">
-        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Erstellt für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer" class="footer-link">Zenkai DE RP</a></p>
-        <p class="footer-rights">Diese Website und ihr Quellcode sind Eigentum von <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.</p>
-        <p class="footer-notice">Änderungen, Bearbeitungen und Weiterverbreitung sind ausschließlich mit ausdrücklicher Genehmigung von <strong>iTzSpeedy</strong> gestattet.</p>
+        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer">Zenkai DE RP</a></p>
+        <p>Werkstatt · Rezepte und Material bleiben lokal in diesem Browser gespeichert.</p>
       </div>
     </footer>
   </div>
   <script src="art.js"></script>
   <script src="herstellung.js"></script>
-  <script src="auth.js?v=3"></script>
-  <script src="effects.js"></script>
 </body>
 </html>

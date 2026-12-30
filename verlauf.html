@@ -3,49 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080706">
+  <meta name="theme-color" content="#151816">
   <meta name="description" content="Budgettransfers und Kassenbewegungen für Zenkai DE RP dokumentieren.">
   <title>Kassenbuch · Zenkai DE RP</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
-  <script src="ui.js"></script>
 </head>
 <body>
   <div class="site-shell">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="wirtschaftrechner.html">Wirtschaft</a>
-      <a href="herstellung.html">Werkstatt</a>
-      <a href="verlauf.html" class="active">Kassenbuch</a>
+      <a class="nav-brand" href="wirtschaftrechner.html" aria-label="Zenkai Wirtschaft – Startseite">
+        <img src="logo.png" alt="">
+        <span><strong>ZENKAI</strong><small>WIRTSCHAFT</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="wirtschaftrechner.html"><span>01</span> Wirtschaft</a>
+        <a href="herstellung.html"><span>02</span> Werkstatt</a>
+        <a class="active" href="verlauf.html" aria-current="page"><span>03</span> Kassenbuch</a>
+      </div>
+      <span class="nav-status"><i></i> Lokale Daten</span>
     </nav>
 
-    <header class="hero subpage-hero">
-      <div class="brand">
-        <div class="brand-mark"><img class="logo" src="logo.png" alt="Zenkai"></div>
-        <div class="hero-copy">
-          <p class="eyebrow">Zenkai DE RP <span>·</span> Kassenbuch</p>
-          <h1>Budget-Verlauf</h1>
-          <p>Behalte alle Übergaben im Blick – sauber dokumentiert, jederzeit kopierbar.</p>
-        </div>
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow"><span class="section-number">03</span> FINANZEN <span class="eyebrow-divider">/</span> JOURNAL</p>
+        <h1>Kassenbuch</h1>
+        <p class="lead">Übergaben und Budgetbewegungen nachvollziehbar festhalten.</p>
       </div>
-      <div class="hero-stamp" aria-hidden="true"><span>記</span><small>JEDER<br>RYO ZÄHLT</small></div>
+      <p class="page-note"><span class="page-note-label">AUFZEICHNUNG</span><strong>Chronologisch</strong></p>
     </header>
 
     <main class="history">
       <section class="panel transfer-form" aria-labelledby="transfer-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Kassenbewegung</p><h2 id="transfer-title">Neuer Eintrag</h2></div>
+          <div><p class="eyebrow">Neue Buchung</p><h2 id="transfer-title">Übergabe festhalten</h2></div>
           <span class="panel-icon" aria-hidden="true">↔</span>
         </div>
         <div class="fields">
           <label>Budget (Ryo)<input id="amount" type="number" step="any" placeholder="0"></label>
-          <label>An<input id="to" autocomplete="name" placeholder="Empfänger"></label>
-          <label>Von<input id="from" autocomplete="name" placeholder="Absender"></label>
+          <label>Empfänger<input id="to" autocomplete="name" placeholder="Name"></label>
+          <label>Absender<input id="from" autocomplete="name" placeholder="Name"></label>
         </div>
-        <button id="add" class="main wide" type="button">Eintrag festhalten</button>
+        <button id="add" class="main wide" type="button">Buchung speichern</button>
       </section>
       <section class="panel ledger" aria-labelledby="ledger-title">
         <div class="panel-heading">
-          <div><p class="eyebrow">Alle Bewegungen <span id="info"></span></p><h2 id="ledger-title">Verlauf</h2></div>
+          <div><p class="eyebrow">Bewegungen <span class="eyebrow-divider">/</span> <span id="info"></span></p><h2 id="ledger-title">Verlauf</h2></div>
           <button id="copy" type="button">Verlauf kopieren</button>
         </div>
         <div id="list" aria-live="polite"></div>
@@ -53,16 +56,13 @@
     </main>
 
     <footer class="site-footer">
-      <span class="footer-mark" aria-hidden="true">Z</span>
+      <span class="footer-mark">Z</span>
       <div class="footer-content">
-        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Erstellt für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer" class="footer-link">Zenkai DE RP</a></p>
-        <p class="footer-rights">Diese Website und ihr Quellcode sind Eigentum von <strong>iTzSpeedy</strong>. Alle Rechte vorbehalten.</p>
-        <p class="footer-notice">Änderungen, Bearbeitungen und Weiterverbreitung sind ausschließlich mit ausdrücklicher Genehmigung von <strong>iTzSpeedy</strong> gestattet.</p>
+        <p class="footer-copyright">© 2026 <strong>iTzSpeedy</strong> <span>·</span> Für <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener noreferrer">Zenkai DE RP</a></p>
+        <p>Kassenbuch · Buchungen werden lokal in diesem Browser gespeichert.</p>
       </div>
     </footer>
   </div>
   <script src="verlauf.js"></script>
-  <script src="auth.js?v=3"></script>
-  <script src="effects.js"></script>
 </body>
 </html>

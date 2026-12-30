@@ -13,7 +13,7 @@ function save(){
   render();
 }
 function render(){
-  $('info').textContent = `${entries.length} Einträge`;
+  $('info').textContent = `${entries.length} ${entries.length === 1 ? 'Eintrag' : 'Einträge'}`;
   $('list').innerHTML = entries.map((e,n) => `<div class="entry log"><span class="grow"><small class="mute">${esc(e.date)}</small>Von <b>${esc(e.from)}</b> an <b>${esc(e.to)}</b></span><b>${ryo(e.amount)}</b><button data-n="${n}" title="Löschen">×</button></div>`).join('') || '<p class="mute">Noch keine Einträge.</p>';
 }
 $('add').onclick = () => {
