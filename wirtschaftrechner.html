@@ -7,20 +7,31 @@
   <meta name="description" content="Warenbestand, Rechnungen und Kassenstand der Zenkai-Wirtschaft verwalten.">
   <title>Wirtschaft · Zenkai DE RP</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=d407508">
+  <link rel="stylesheet" href="style.css?v=chakra-natures-20261230">
 </head>
 <body>
   <div class="site-shell">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="nav-brand" href="wirtschaftrechner.html?v=d407508" aria-label="Zenkai Wirtschaft – Startseite">
+      <a class="nav-brand" href="wirtschaftrechner.html?v=chakra-20261230" aria-label="Zenkai Wirtschaft – Startseite">
         <img src="logo.png" alt="">
         <span><strong>ZENKAI</strong><small>WIRTSCHAFT</small></span>
       </a>
       <div class="nav-links">
-        <a class="active" href="wirtschaftrechner.html?v=d407508" aria-current="page"><span>01</span> Wirtschaft</a>
-        <a href="herstellung.html?v=d407508"><span>02</span> Werkstatt</a>
-        <a href="verlauf.html?v=d407508"><span>03</span> Kassenbuch</a>
+        <a class="active" href="wirtschaftrechner.html?v=chakra-20261230" aria-current="page"><span>01</span> Wirtschaft</a>
+        <a href="herstellung.html?v=chakra-20261230"><span>02</span> Werkstatt</a>
+        <a href="verlauf.html?v=chakra-20261230"><span>03</span> Kassenbuch</a>
       </div>
+      <label class="theme-control" for="theme">
+        <span>CHAKRA</span>
+        <select id="theme" aria-label="Chakra-Design auswählen">
+          <option value="raiton">Raiton · Blitze</option>
+          <option value="suiton">Suiton · Wasser</option>
+          <option value="doton">Doton · Erde</option>
+          <option value="katon">Katon · Feuer</option>
+          <option value="futon">Futon · Luft</option>
+          <option value="zenkai">Zenkai · Standard</option>
+        </select>
+      </label>
       <span class="nav-status"><i></i> Lokale Daten</span>
     </nav>
 
@@ -138,7 +149,8 @@
     <label class="check"><input id="dOff" type="checkbox"> Deaktiviert</label>
     <div class="row"><button id="save" class="main" type="button">Speichern</button><button id="cancel" type="button">Abbrechen</button></div>
   </dialog>
-  <script src="art.js?v=d407508"></script>
-  <script src="script.js?v=d407508"></script>
+  <script src="theme.js?v=chakra-20261230"></script>
+  <script src="art.js?v=chakra-20261230"></script>
+  <script src="script.js?v=chakra-20261230"></script>
 </body>
 </html>

@@ -7,20 +7,31 @@
   <meta name="description" content="Budgettransfers und Kassenbewegungen für Zenkai DE RP dokumentieren.">
   <title>Kassenbuch · Zenkai DE RP</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=d407508">
+  <link rel="stylesheet" href="style.css?v=chakra-natures-20261230">
 </head>
 <body>
   <div class="site-shell">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="nav-brand" href="wirtschaftrechner.html?v=d407508" aria-label="Zenkai Wirtschaft – Startseite">
+      <a class="nav-brand" href="wirtschaftrechner.html?v=chakra-20261230" aria-label="Zenkai Wirtschaft – Startseite">
         <img src="logo.png" alt="">
         <span><strong>ZENKAI</strong><small>WIRTSCHAFT</small></span>
       </a>
       <div class="nav-links">
-        <a href="wirtschaftrechner.html?v=d407508"><span>01</span> Wirtschaft</a>
-        <a href="herstellung.html?v=d407508"><span>02</span> Werkstatt</a>
-        <a class="active" href="verlauf.html?v=d407508" aria-current="page"><span>03</span> Kassenbuch</a>
+        <a href="wirtschaftrechner.html?v=chakra-20261230"><span>01</span> Wirtschaft</a>
+        <a href="herstellung.html?v=chakra-20261230"><span>02</span> Werkstatt</a>
+        <a class="active" href="verlauf.html?v=chakra-20261230" aria-current="page"><span>03</span> Kassenbuch</a>
       </div>
+      <label class="theme-control" for="theme">
+        <span>CHAKRA</span>
+        <select id="theme" aria-label="Chakra-Design auswählen">
+          <option value="raiton">Raiton · Blitze</option>
+          <option value="suiton">Suiton · Wasser</option>
+          <option value="doton">Doton · Erde</option>
+          <option value="katon">Katon · Feuer</option>
+          <option value="futon">Futon · Luft</option>
+          <option value="zenkai">Zenkai · Standard</option>
+        </select>
+      </label>
       <span class="nav-status"><i></i> Lokale Daten</span>
     </nav>
 
@@ -63,6 +74,7 @@
       </div>
     </footer>
   </div>
-  <script src="verlauf.js?v=d407508"></script>
+  <script src="theme.js?v=chakra-20261230"></script>
+  <script src="verlauf.js?v=chakra-20261230"></script>
 </body>
 </html>

@@ -7,3 +7,5 @@ Statische Wirtschafts-Website für Zenkai DE RP mit drei Bereichen:
 - **Kassenbuch:** Budgetübergaben und chronologischer Verlauf
 
 Die Website kann direkt über GitHub Pages geöffnet werden. Daten werden lokal im Browser gespeichert und nicht zwischen Geräten synchronisiert.
+
+Über die Auswahl **Chakra** stehen die Designs Raiton, Suiton, Doton, Katon und Futon sowie das Zenkai-Standarddesign zur Verfügung. Die Auswahl wird im Browser gespeichert.
