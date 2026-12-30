@@ -1,6 +1,11 @@
 (() => {
+  const appRoot = new URL('.', location.href).pathname;
+  const isGitHubPages = location.hostname.endsWith('.github.io') || appRoot !== '/';
+  const pageUrl = page => `${appRoot}${page}`;
+  const apiUrl = endpoint => `${appRoot}api/${endpoint}`;
+
   const request = async (url, options = {}) => {
-    const response = await fetch(url, {
+    const response = await fetch(apiUrl(url), {
       credentials: 'same-origin',
       ...options,
       headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
@@ -15,17 +20,33 @@
     element.style.color = success ? 'var(--success)' : 'var(--danger)';
   };
 
+  function renderStaticNotice() {
+    const notice = document.createElement('aside');
+    notice.className = 'account-control static-notice';
+    notice.setAttribute('aria-label', 'Hinweis zur Anmeldung');
+    const text = document.createElement('span');
+    text.textContent = 'GitHub Pages: öffentliche Ansicht. Der sichere Login benötigt den Node-Server.';
+    notice.append(text);
+    document.body.append(notice);
+  }
+
   async function loginPage() {
     const form = document.getElementById('login-form');
     const message = document.getElementById('login-message');
     const button = form.querySelector('button[type="submit"]');
+    if (isGitHubPages) {
+      button.disabled = true;
+      showMessage(message, 'GitHub Pages unterstützt keinen serverseitigen Login. Diese Website ist hier öffentlich; für die Anmeldung den Node-Server starten.');
+      return;
+    }
+
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const data = new FormData(form);
       button.disabled = true;
       showMessage(message, 'Anmeldung wird geprüft …');
       try {
-        await request('/api/login', {
+        await request('login', {
           method: 'POST',
           body: JSON.stringify({
             username: data.get('username'),
@@ -33,7 +54,7 @@
             loginAs: data.get('loginAs')
           })
         });
-        location.replace('/wirtschaftrechner.html');
+        location.replace(pageUrl('wirtschaftrechner.html'));
       } catch (error) {
         showMessage(message, error.message);
         button.disabled = false;
@@ -41,8 +62,8 @@
     });
 
     try {
-      const session = await request('/api/session');
-      if (session.authenticated) location.replace('/wirtschaftrechner.html');
+      const session = await request('session');
+      if (session.authenticated) location.replace(pageUrl('wirtschaftrechner.html'));
       else button.disabled = false;
     } catch {
       showMessage(message, 'Der Anmeldeserver ist nicht erreichbar.');
@@ -86,7 +107,7 @@
       event.preventDefault();
       submit.disabled = true;
       try {
-        await request('/api/admin-mode', { method: 'POST', body: JSON.stringify({ password: input.value }) });
+        await request('admin-mode', { method: 'POST', body: JSON.stringify({ password: input.value }) });
         dialog.close();
         location.reload();
       } catch (error) {
@@ -108,7 +129,7 @@
 
     if (session.adminMode) {
       const link = document.createElement('a');
-      link.href = '/admin.html';
+      link.href = pageUrl('admin.html');
       link.textContent = 'Konten verwalten';
       control.append(link);
     }
@@ -128,7 +149,7 @@
       modeButton.addEventListener('click', async () => {
         modeButton.disabled = true;
         try {
-          await request('/api/admin-mode/exit', { method: 'POST', body: '{}' });
+          await request('admin-mode/exit', { method: 'POST', body: '{}' });
           location.reload();
         } catch (error) {
           alert(error.message);
@@ -148,8 +169,8 @@
     logout.addEventListener('click', async () => {
       logout.disabled = true;
       try {
-        await request('/api/logout', { method: 'POST', body: '{}' });
-        location.replace('/login.html');
+        await request('logout', { method: 'POST', body: '{}' });
+        location.replace(pageUrl('login.html'));
       } catch (error) {
         alert(error.message);
         logout.disabled = false;
@@ -164,7 +185,7 @@
     const count = document.getElementById('account-count');
 
     const loadUsers = async () => {
-      const result = await request('/api/admin/users');
+      const result = await request('admin/users');
       count.textContent = `${result.users.length} Konten`;
       list.replaceChildren();
       for (const user of result.users) {
@@ -196,7 +217,7 @@
       submit.disabled = true;
       showMessage(message, 'Konto wird angelegt …');
       try {
-        const result = await request('/api/admin/users', {
+        const result = await request('admin/users', {
           method: 'POST',
           body: JSON.stringify({
             username: data.get('username'),
@@ -216,18 +237,34 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    if (location.pathname === '/login.html') return loginPage();
+    if (location.pathname === pageUrl('login.html')) return loginPage();
+    if (isGitHubPages) {
+      if (location.pathname === pageUrl('admin.html')) {
+        const main = document.querySelector('main');
+        const message = document.createElement('section');
+        message.className = 'panel auth-panel';
+        const heading = document.createElement('h2');
+        heading.textContent = 'Kontenverwaltung nicht verfügbar';
+        const text = document.createElement('p');
+        text.className = 'mute';
+        text.textContent = 'GitHub Pages kann keine Konten serverseitig verwalten. Starte den Node-Server für die geschützte Verwaltung.';
+        message.append(heading, text);
+        main.replaceWith(message);
+      }
+      renderStaticNotice();
+      return;
+    }
     try {
-      const session = await request('/api/session');
+      const session = await request('session');
       if (!session.authenticated) {
-        location.replace('/login.html');
+        location.replace(pageUrl('login.html'));
         return;
       }
       renderControl(session);
-      if (location.pathname === '/admin.html') await adminPage();
+      if (location.pathname === pageUrl('admin.html')) await adminPage();
     } catch (error) {
       console.error('Sitzung konnte nicht geladen werden:', error);
-      location.replace('/login.html');
+      location.replace(pageUrl('login.html'));
     }
   });
 })();
